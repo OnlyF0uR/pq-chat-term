@@ -1,0 +1,37 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/crypto",
+    "crates/net",
+    "crates/ui",
+    "app"
+]
+
+[workspace.package]
+version = "1.0.0"
+
+[profile.release]
+debug = 1
+split-debuginfo = 'packed'
+strip = 'debuginfo'
+panic = 'abort'
+
+[profile.release-dbgsym]
+inherits = "release"
+split-debuginfo = 'off'
+strip = 'none'
+
+[profile.bench]
+strip = 'none'
+
+[workspace.dependencies]
+wgpu = "27.0.1"
+winit = "0.30.12"
+pq-msg = "0.1.3"
+tokio = { version = "1.47.1", features = ["rt-multi-thread", "macros", "fs", "signal"] }
+core = { path = "crates/core" }
+crypto = { path = "crates/crypto" }
+net = { path = "crates/net" }
+ui = { path = "crates/ui" }
+app = { path = "app" }

@@ -1,0 +1,9 @@
+[package]
+name = "app"
+edition = "2024"
+version.workspace = true
+publish = false
+
+[dependencies]
+tokio.workspace = true
+ui.workspace = true
